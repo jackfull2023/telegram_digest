@@ -1,0 +1,40 @@
+# Telegram Digest 配置文件
+
+# Telegram API 配置
+# 获取地址：https://my.telegram.org/apps
+telegram:
+  api_id: YOUR_API_ID
+  api_hash: YOUR_API_HASH
+  phone: YOUR_PHONE_NUMBER  # 用于首次登录验证
+  session_name: telegram_digest
+
+# 订阅的频道列表
+channels:
+  - channel_id: "@example1"  # 频道用户名或 ID
+    name: "示例频道 1"
+    max_messages: 10  # 每次获取的最大消息数
+  - channel_id: "@example2"
+    name: "示例频道 2"
+    max_messages: 10
+
+# 邮件配置
+email:
+  sender: YOUR_GMAIL@gmail.com
+  password: YOUR_APP_PASSWORD  # Gmail App Password，不是登录密码
+  recipient: YOUR_GMAIL@gmail.com
+  smtp_server: smtp.gmail.com
+  smtp_port: 587
+
+# 汇总设置
+digest:
+  # 获取多长时间内的消息
+  time_range_hours: 24  # 24 小时内的消息
+  # 发送时间（cron 格式：分 时 日 月 周）
+  schedule: "0 8 * * *"  # 每天早上 8 点
+  # 语言
+  language: "zh"  # zh=中文，en=英文
+
+# 输出设置
+output:
+  pdf_dir: ./output/pdfs  # 您可以修改这个路径来更改输出目录
+  keep_history: true  # 是否保留历史 PDF
